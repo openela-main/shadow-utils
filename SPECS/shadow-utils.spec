@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.9
-Release: 16%{?dist}
+Release: 17%{?dist}
 Epoch: 2
 License: BSD and GPLv2+
 URL: https://github.com/shadow-maint/shadow
@@ -90,6 +90,11 @@ Patch33: shadow-4.9-shadow-logfd.patch
 Patch34: shadow-4.9.0-vipw-restore-terminal.patch
 # https://github.com/shadow-maint/shadow/commit/c1678a9e2759f60a2daf5e136c76fa6e47d6f400
 Patch35: shadow-4.9-groupmod-help.patch
+# https://github.com/shadow-maint/shadow/commit/44b8f7b3ef9efec1c3ee03a1220c86d10bbf0b10
+# https://github.com/shadow-maint/shadow/commit/a61cf0068bf8b56dec5a1d42c9e9701199fcbb0f
+# https://github.com/shadow-maint/shadow/commit/67c42427a0941a4b47c04e8a95322be9d069ff32
+# https://github.com/shadow-maint/shadow/commit/02e930892590efd4023586696d05ce7ce2838e0f
+Patch36: shadow-4.9-subordinate-fix-duplicate-range.patch
 
 ### Dependencies ###
 Requires: audit-libs >= 1.6.5
@@ -186,6 +191,7 @@ Development files for shadow-utils-subid.
 %patch33 -p1 -b .shadow-logfd
 %patch34 -p1 -b .vipw-restore-terminal
 %patch35 -p1 -b .groupmod-help
+%patch36 -p1 -b .subordinate-fix-duplicate-range
 
 iconv -f ISO88591 -t utf-8  doc/HOWTO > doc/HOWTO.utf8
 cp -f doc/HOWTO.utf8 doc/HOWTO
@@ -356,6 +362,10 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/libsubid.la
 %{_libdir}/libsubid.so
 
 %changelog
+* Fri May 15 2026 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.9-17
+- subordinateio.c: list_owner_ranges(): Fix duplicate range when
+  username matches ID. Resolves: RHEL-175708
+
 * Tue Dec  9 2025 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.9-16
 - groupmod.c: --help wfix. Resolves: RHEL-130879
 
