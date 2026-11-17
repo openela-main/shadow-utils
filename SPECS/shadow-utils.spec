@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.15.0
-Release: 11%{?dist}
+Release: 13%{?dist}
 Epoch: 2
 License: BSD-3-Clause AND GPL-2.0-or-later
 URL: https://github.com/shadow-maint/shadow
@@ -40,6 +40,13 @@ Patch8: shadow-4.15.0-groupmod-help.patch
 Patch9: shadow-4.15.0-passwd-audit.patch
 # Downstream only
 Patch10: shadow-4.15.0-passwd-database.patch
+# https://github.com/shadow-maint/shadow/commit/10429edc14673fbb8c78b25f1872c34e88e5f07f
+Patch11: shadow-4.15.0-groupmod-segfault.patch
+# https://github.com/shadow-maint/shadow/commit/67c42427a0941a4b47c04e8a95322be9d069ff32
+# https://github.com/shadow-maint/shadow/commit/02e930892590efd4023586696d05ce7ce2838e0f
+Patch12: shadow-4.15.0-subordinate-fix-duplicate-range.patch
+# https://github.com/shadow-maint/shadow/commit/f220407144f37fab591ca799fc6b930a8500a0a2
+Patch13: shadow-4.15.0-groupadd-groupmod-gshadow.patch
 
 ### Dependencies ###
 Requires: audit-libs >= 1.6.5
@@ -288,6 +295,12 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/libsubid.a
 %{_libdir}/libsubid.so
 
 %changelog
+* Fri May 15 2026 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.15.0-13
+- groupmod.c: delete gr_free_members(&grp) to avoid double free
+  Resolves: RHEL-135902
+- subordinateio.c: list_owner_ranges(): Fix duplicate range when
+  username matches ID. Resolves: RHEL-114226
+
 * Mon Feb 23 2026 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.15.0-11
 - passwd.c: lock, open, close and unlock passwd database
   Resolves: RHEL-151055
