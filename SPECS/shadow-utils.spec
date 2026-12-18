@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.15.0
-Release: 13%{?dist}
+Release: 13%{?dist}.1
 Epoch: 2
 License: BSD-3-Clause AND GPL-2.0-or-later
 URL: https://github.com/shadow-maint/shadow
@@ -47,6 +47,31 @@ Patch11: shadow-4.15.0-groupmod-segfault.patch
 Patch12: shadow-4.15.0-subordinate-fix-duplicate-range.patch
 # https://github.com/shadow-maint/shadow/commit/f220407144f37fab591ca799fc6b930a8500a0a2
 Patch13: shadow-4.15.0-groupadd-groupmod-gshadow.patch
+# https://issues.redhat.com/browse/RHEL-330098
+# https://github.com/shadow-maint/shadow/commit/3582d32f053bae5f512badc0000dfb61552bed20
+# https://github.com/shadow-maint/shadow/commit/db0df3eef93e472f13dd5db4fe7586b4d1d2799e
+# https://github.com/shadow-maint/shadow/commit/b9cb67372553e9fcf01f5b78e09a94aae40adfef
+# https://github.com/shadow-maint/shadow/commit/c12e43daeb6302bcf5ce46cd8ea3527bc8e8f5fa
+# https://github.com/shadow-maint/shadow/commit/5208574e20579feb7a04301490117a1df8faa647
+# https://github.com/shadow-maint/shadow/commit/2882e4540b2230d100240e52cd35da7175c72f2c
+# https://github.com/shadow-maint/shadow/commit/53c28f23aebecfafbd95ce2eca01f9b64428a527
+# https://github.com/shadow-maint/shadow/commit/73c4d6b7ea876e7f863d01bc5a4ad655a09a384d
+# https://github.com/shadow-maint/shadow/commit/06d7e8d85a3ab6b9b0fdc39c60985db72cbd8dc2
+# https://github.com/shadow-maint/shadow/commit/a80de0593ff66935fe348fc67825b3323bb8d8c1
+# https://github.com/shadow-maint/shadow/commit/63be88d43be3e59492b384dd73355bb8635aebec
+# https://github.com/shadow-maint/shadow/commit/f05bbf78d7ea4d7b4c85f2ac75c6b78c670308b5
+# https://github.com/shadow-maint/shadow/commit/9eae52c1607f858cb94e407b8f67bf5225049209
+# https://github.com/shadow-maint/shadow/commit/f320b939bd575978ba3c02ab31d8ec45e9c40b4c
+# https://github.com/shadow-maint/shadow/commit/d3529e124604ad6f056b52c29b7559beb03c714f
+# https://github.com/shadow-maint/shadow/commit/eb675979b2e8a248781ac679a583fe5bd6c0d885
+# https://github.com/shadow-maint/shadow/commit/8df457d375d26ab45bd5375be48465b479014c06
+# https://github.com/shadow-maint/shadow/commit/bcb5cb611a0e182a42655b3a3e6e7398229f59a6
+# https://github.com/shadow-maint/shadow/commit/af40ff91e96387b4c3b3245c8d94f306f91d32e3
+# https://github.com/shadow-maint/shadow/commit/198c2a8d58fceadc3dbd001e4c31e76e913074fe
+# https://github.com/shadow-maint/shadow/commit/82be05f0168f57d7882d59fe96ffae6efaa7de15
+# https://github.com/shadow-maint/shadow/commit/c8ab3edadd65d9af21fd1345d6c71796e0ed61c8
+# https://github.com/shadow-maint/shadow/commit/06c528d9bcd44bbe2c58f003cb18e59f9fac67d0
+Patch14: shadow-utils-4.15.0-CVE-2026-150246.patch
 
 ### Dependencies ###
 Requires: audit-libs >= 1.6.5
@@ -295,6 +320,10 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/libsubid.a
 %{_libdir}/libsubid.so
 
 %changelog
+* Tue Dec 15 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2:4.15.0-13.1
+- CVE-2026-150246 shadow-utils: shadow-utils: LPE via AccountsService and shadow-utils - Prefix symlink race to root
+  Resolves: RHEL-330098
+
 * Fri May 15 2026 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.15.0-13
 - groupmod.c: delete gr_free_members(&grp) to avoid double free
   Resolves: RHEL-135902
