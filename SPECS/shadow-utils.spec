@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.6
-Release: 23%{?dist}
+Release: 24%{?dist}
 Epoch: 2
 URL: http://pkg-shadow.alioth.debian.org/
 Source0: https://github.com/shadow-maint/shadow/releases/download/v%{version}/shadow-%{version}.tar.xz
@@ -105,6 +105,12 @@ Patch68: shadow-4.6-salt-remove-rounds.patch
 Patch69: shadow-4.6-shadow-logfd.patch
 # https://github.com/shadow-maint/shadow/commit/ce66b8d5eb2c12356fd2975ff2d7d6eeaed7d6a8
 Patch70: shadow-4.6-pwck-grpck-sssd-cache.patch
+# https://issues.redhat.com/browse/RHEL-330104
+# https://github.com/shadow-maint/shadow/commit/3de6e9e098a640cc1341d6620b989375ce6e5b8f
+# https://github.com/shadow-maint/shadow/commit/822a5fb33677f38caa6c90263a64a6929a23b35d
+# https://github.com/shadow-maint/shadow/commit/ec942140661cdfe3c61f4ce9cf5caafce9b55cc9
+# https://github.com/shadow-maint/shadow/commit/834550d65f8d784e8eb1aa27d532277d9e498d0e
+Patch71: shadow-utils-4.6-CVE-2026-150246.patch
 
 License: BSD and GPLv2+
 Group: System Environment/Base
@@ -211,6 +217,7 @@ Development files for shadow-utils-subid.
 %patch68 -p1 -b .salt-remove-rounds
 %patch69 -p1 -b .shadow-logfd
 %patch70 -p1 -b .pwck-grpck-sssd-cache
+%patch71 -p1 -b .CVE-2026-150246
 
 iconv -f ISO88591 -t utf-8  doc/HOWTO > doc/HOWTO.utf8
 cp -f doc/HOWTO.utf8 doc/HOWTO
@@ -381,6 +388,10 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/libsubid.la
 %{_libdir}/libsubid.so
 
 %changelog
+* Tue Dec 15 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2:4.6-24
+- CVE-2026-150246 shadow-utils: shadow-utils: LPE via AccountsService and shadow-utils - Prefix symlink race to root
+  Resolves: RHEL-330104
+
 * Fri Nov 14 2025 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.6-23
 - nss.c: shadow_logfd to stderr. Resolves: RHEL-83432
 - pwck/grpck: only force nscd/sssd caches flush if anything was changed
