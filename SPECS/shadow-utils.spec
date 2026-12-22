@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.9
-Release: 17%{?dist}
+Release: 17%{?dist}.1
 Epoch: 2
 License: BSD and GPLv2+
 URL: https://github.com/shadow-maint/shadow
@@ -95,6 +95,28 @@ Patch35: shadow-4.9-groupmod-help.patch
 # https://github.com/shadow-maint/shadow/commit/67c42427a0941a4b47c04e8a95322be9d069ff32
 # https://github.com/shadow-maint/shadow/commit/02e930892590efd4023586696d05ce7ce2838e0f
 Patch36: shadow-4.9-subordinate-fix-duplicate-range.patch
+# https://issues.redhat.com/browse/RHEL-330105
+# https://github.com/shadow-maint/shadow/commit/3de6e9e098a640cc1341d6620b989375ce6e5b8f
+# https://github.com/shadow-maint/shadow/commit/ec2fafa3100e659cf444d9df8c38f56f38d6dc64
+# https://github.com/shadow-maint/shadow/commit/bd343605a2ef13b3d23442831ebad9ce63a91dee
+# https://github.com/shadow-maint/shadow/commit/9d9889dbba5a624983f9bbf54dabf1a4b874469e
+# https://github.com/shadow-maint/shadow/commit/c99cac894ff3152376a8e60f31ec5f7816cb2bd6
+# https://github.com/shadow-maint/shadow/commit/080fccb8e9544d6bd69dc5d21772e20426c23b03
+# https://github.com/shadow-maint/shadow/commit/7d39cc02652ffaba31150bd254a9e7099f32e554
+# https://github.com/shadow-maint/shadow/commit/1e33cd27ce29320c8d0c1488af00e1caaefd400c
+# https://github.com/shadow-maint/shadow/commit/00ec3cd4303688e7edc1200d6b128bc072740112
+# https://github.com/shadow-maint/shadow/commit/7c5e76fc8bb34e99bbc8767f5a46421cd91b2f77
+# https://github.com/shadow-maint/shadow/commit/fd9db9ccfec3582fecb898bf5adc1b63980ad95a
+# https://github.com/shadow-maint/shadow/commit/b576c3673dcddad8ff68623dbf917eac3a11aa7b
+# https://github.com/shadow-maint/shadow/commit/e36aeae546bb1ccf8dd997884a550e5dc628150c
+# https://github.com/shadow-maint/shadow/commit/9ceefae6c1c408526c2c016df2158dd2a6e49e7b
+# https://github.com/shadow-maint/shadow/commit/a6616ec71388402adb74c0249ec2e3762dccfd99
+# https://github.com/shadow-maint/shadow/commit/8b51baf269c1449b7f2c2897052bebc3261c6fa9
+# https://github.com/shadow-maint/shadow/commit/2001eb410e59681636c09bdb3946bf93ad644a09
+# https://github.com/shadow-maint/shadow/commit/822a5fb33677f38caa6c90263a64a6929a23b35d
+# https://github.com/shadow-maint/shadow/commit/ec942140661cdfe3c61f4ce9cf5caafce9b55cc9
+# https://github.com/shadow-maint/shadow/commit/834550d65f8d784e8eb1aa27d532277d9e498d0e
+Patch37: shadow-utils-4.9-CVE-2026-150246.patch
 
 ### Dependencies ###
 Requires: audit-libs >= 1.6.5
@@ -192,6 +214,7 @@ Development files for shadow-utils-subid.
 %patch34 -p1 -b .vipw-restore-terminal
 %patch35 -p1 -b .groupmod-help
 %patch36 -p1 -b .subordinate-fix-duplicate-range
+%patch37 -p1 -b .CVE-2026-150246
 
 iconv -f ISO88591 -t utf-8  doc/HOWTO > doc/HOWTO.utf8
 cp -f doc/HOWTO.utf8 doc/HOWTO
@@ -362,6 +385,9 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/libsubid.la
 %{_libdir}/libsubid.so
 
 %changelog
+* Tue Dec 15 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2:4.9-17.1
+- CVE-2026-150246 shadow-utils: shadow-utils: LPE via AccountsService and shadow-utils - Prefix symlink race to root
+
 * Fri May 15 2026 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.9-17
 - subordinateio.c: list_owner_ranges(): Fix duplicate range when
   username matches ID. Resolves: RHEL-175708
